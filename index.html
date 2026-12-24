@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CypherDev — Serveur FiveM Roleplay</title>
+<meta name="description" content="CypherDeveloppement — serveur FiveM Roleplay ESX/OX. Rejoins l'aventure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="logo">CYPHER<span class="accent">DEV</span></span>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#join">Rejoindre</a>
+      <a href="https://panel.cypherdev.com" class="nav-cta">Panel</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <p class="tag">Serveur FiveM • Roleplay • ESX/OX</p>
+    <h1>CYPHER<span class="accent">DEV</span></h1>
+    <p class="subtitle">Un serveur RP custom construit sur ESX Legacy et la suite OX.<br>Véhicules, mappings, armes et scripts exclusifs.</p>
+    <div class="hero-buttons">
+      <a href="#join" class="btn btn-primary">Rejoindre le serveur</a>
+      <a href="#features" class="btn btn-secondary">Découvrir</a>
+    </div>
+    <div class="status-pill" id="server-status">
+      <span class="dot"></span> <span id="status-text">Serveur en ligne</span>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="features">
+  <h2>Ce qui t'attend</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🚗</div>
+      <h3>Véhicules custom</h3>
+      <p>Packs de véhicules exclusifs avec handling travaillé, liveries et tuning complet.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h3>Mappings exclusifs</h3>
+      <p>Intérieurs MLO et zones mappées sur mesure pour un RP immersif.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <h3>Jobs complets</h3>
+      <p>Police, EMS, mécano, taxi et plus — économie ESX équilibrée, entreprises joueur.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎒</div>
+      <h3>Inventaire OX</h3>
+      <p>ox_inventory, ox_target, ox_lib — l'expérience moderne et fluide de la suite OX.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔫</div>
+      <h3>Armes & props</h3>
+      <p>Armes additionnelles et props custom intégrés proprement au serveur.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📻</div>
+      <h3>Radio & vocal</h3>
+      <p>pma-voice + radio avec fréquences réservées pour les services de police.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="join">
+  <h2>Rejoindre l'aventure</h2>
+  <div class="join-box">
+    <div class="join-step">
+      <span class="step-num">1</span>
+      <div>
+        <h3>Lance FiveM</h3>
+        <p>Télécharge FiveM sur <a href="https://fivem.net" target="_blank" rel="noopener">fivem.net</a> si ce n'est pas déjà fait.</p>
+      </div>
+    </div>
+    <div class="join-step">
+      <span class="step-num">2</span>
+      <div>
+        <h3>Connecte-toi directement</h3>
+        <p>Appuie sur <kbd>F8</kbd> et colle :</p>
+        <div class="connect-line">
+          <code id="connect-cmd">connect play.cypherdev.com</code>
+          <button class="btn-copy" onclick="copyConnect()">Copier</button>
+        </div>
+      </div>
+    </div>
+    <div class="join-step">
+      <span class="step-num">3</span>
+      <div>
+        <h3>Rejoins le Discord</h3>
+        <p>Whitelist, support et communauté :</p>
+        <a href="#" class="btn btn-discord" id="discord-link">Discord — bientôt disponible</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© <span id="year"></span> CypherDev — Serveur FiveM Roleplay. GTA V et FiveM sont les propriétés de leurs détenteurs respectifs.</p>
+  <p class="footer-links"><a href="https://panel.cypherdev.com">Panel admin</a> · <a href="https://github.com/CypherDev121" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

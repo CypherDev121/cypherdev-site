@@ -7,20 +7,6 @@ const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// ---------- copy connect command ----------
-const copyBtn = document.getElementById('btn-copy');
-copyBtn.addEventListener('click', () => {
-  const cmd = document.getElementById('connect-cmd').textContent;
-  navigator.clipboard.writeText(cmd).then(() => {
-    copyBtn.classList.add('copied');
-    copyBtn.querySelector('span').textContent = 'Copié';
-    setTimeout(() => {
-      copyBtn.classList.remove('copied');
-      copyBtn.querySelector('span').textContent = 'Copier';
-    }, 2000);
-  });
-});
-
 // ---------- scroll reveal ----------
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -64,12 +50,14 @@ document.querySelectorAll('.card').forEach((card) => {
 // ---------- terminal typing effect ----------
 const termBody = document.getElementById('term-body');
 const termScript = [
-  { type: 'cmd', text: 'connect play.cypherdev.com' },
-  { type: 'out', text: 'Résolution du serveur... ok', cls: 't-key' },
-  { type: 'out', text: 'Chargement des ressources [ESX/OX]... ok', cls: 't-key' },
-  { type: 'out', text: 'Bienvenue sur CypherDev.', cls: 't-ok' },
-  { type: 'cmd', text: 'status' },
-  { type: 'out', text: 'serveur: en ligne — rp sérieux', cls: 't-ok' },
+  { type: 'cmd', text: 'git clone cypherdev/mon-script' },
+  { type: 'out', text: 'resolving dependencies... ok', cls: 't-key' },
+  { type: 'cmd', text: 'ensure monscript' },
+  { type: 'out', text: 'es_extended ......... loaded', cls: 't-key' },
+  { type: 'out', text: 'ox_inventory ........ loaded', cls: 't-key' },
+  { type: 'out', text: 'monscript ........... started', cls: 't-ok' },
+  { type: 'cmd', text: 'monscript --test' },
+  { type: 'out', text: 'tous les tests passent — pret pour la prod', cls: 't-ok' },
 ];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -154,7 +142,7 @@ resize();
 window.addEventListener('resize', resize);
 window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
 
-const COUNT = Math.min(70, Math.floor(window.innerWidth / 22));
+const COUNT = Math.min(45, Math.floor(window.innerWidth / 32));
 particles = Array.from({ length: COUNT }, () => ({
   x: Math.random() * window.innerWidth,
   y: Math.random() * window.innerHeight,
@@ -187,34 +175,16 @@ function frame() {
 
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${ACCENT}, 0.5)`;
+    ctx.fillStyle = `rgba(${ACCENT}, 0.3)`;
     ctx.fill();
   }
 
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const a = particles[i], b = particles[j];
-      const dx = a.x - b.x, dy = a.y - b.y;
-      const d = Math.hypot(dx, dy);
-      if (d < LINK_DIST) {
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = `rgba(${ACCENT}, ${(1 - d / LINK_DIST) * 0.14})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-    const p = particles[i];
-    const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-    if (dm < 180) {
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-      ctx.lineTo(mouse.x, mouse.y);
-      ctx.strokeStyle = `rgba(${ACCENT}, ${(1 - dm / 180) * 0.22})`;
-      ctx.stroke();
-    }
-  }
+  // halo subtil autour de la souris
+  const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
+  g.addColorStop(0, 'rgba(74, 222, 128, 0.05)');
+  g.addColorStop(1, 'rgba(74, 222, 128, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(mouse.x - 220, mouse.y - 220, 440, 440);
 
   requestAnimationFrame(frame);
 }

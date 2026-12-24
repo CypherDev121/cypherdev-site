@@ -113,8 +113,8 @@ a { color: var(--accent); text-decoration: none; }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-  font-weight: 700; line-height: 1.02; letter-spacing: -0.02em;
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+  font-weight: 700; line-height: 1.08; letter-spacing: -0.02em;
   margin-bottom: 26px;
 }
 .hero-title em { font-style: normal; color: var(--accent); }
@@ -199,31 +199,11 @@ a { color: var(--accent); text-decoration: none; }
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* marquee */
-.marquee {
-  overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: 16px 0; margin-top: 40px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee-track {
-  display: flex; gap: 42px; width: max-content;
-  animation: scroll 26s linear infinite;
-}
-.marquee-track span {
-  font-family: var(--font-display); font-size: 0.9rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--text-2); white-space: nowrap;
-}
-.marquee-track i {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent); align-self: center; flex-shrink: 0;
-}
-@keyframes scroll { to { transform: translateX(-50%); } }
-
 /* ---------- SECTIONS ---------- */
 .section {
   max-width: 1200px; margin: 0 auto; padding: 110px 28px;
 }
-.section-head { margin-bottom: 60px; position: relative; }
+.section-head { margin-bottom: 48px; position: relative; }
 .section-index {
   font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);
   display: block; margin-bottom: 14px; letter-spacing: 0.15em;
@@ -231,8 +211,8 @@ a { color: var(--accent); text-decoration: none; }
 .section-index::before { content: '// '; color: var(--text-2); }
 .section h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 700; line-height: 1.08; letter-spacing: -0.02em;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;
 }
 .section-sub { color: var(--text-2); margin-top: 16px; max-width: 52ch; }
 
@@ -383,6 +363,21 @@ kbd {
   background: #5865F2; color: #fff; margin-top: 16px; font-size: 0.9rem;
 }
 .btn-discord:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(88, 101, 242, 0.4); }
+
+/* ---------- CONTACT ---------- */
+.section-contact { border-top: 1px solid var(--line); }
+.contact-box {
+  max-width: 620px; margin: 0 auto; text-align: center;
+  padding: 30px 0 10px;
+}
+.contact-box h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  margin-bottom: 14px;
+}
+.contact-box > p { color: var(--text-2); margin-bottom: 28px; }
+.contact-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn-ghost svg { transition: none; }
 
 /* ---------- FOOTER ---------- */
 .footer {

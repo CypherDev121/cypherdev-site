@@ -6,108 +6,250 @@
 <title>CypherDev — Serveur FiveM Roleplay</title>
 <meta name="description" content="CypherDeveloppement — serveur FiveM Roleplay ESX/OX. Rejoins l'aventure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="nav">
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="noise" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
   <div class="nav-inner">
-    <span class="logo">CYPHER<span class="accent">DEV</span></span>
+    <a href="#top" class="logo">CYPHER<em>DEV</em></a>
     <div class="nav-links">
       <a href="#features">Fonctionnalités</a>
+      <a href="#stats">Serveur</a>
+      <a href="#stack">Stack</a>
       <a href="#join">Rejoindre</a>
       <a href="https://panel.cypherdev.com" class="nav-cta">Panel</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-content">
-    <p class="tag">Serveur FiveM • Roleplay • ESX/OX</p>
-    <h1>CYPHER<span class="accent">DEV</span></h1>
-    <p class="subtitle">Un serveur RP custom construit sur ESX Legacy et la suite OX.<br>Véhicules, mappings, armes et scripts exclusifs.</p>
-    <div class="hero-buttons">
-      <a href="#join" class="btn btn-primary">Rejoindre le serveur</a>
-      <a href="#features" class="btn btn-secondary">Découvrir</a>
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="status-pill" id="server-status">
+        <span class="dot"></span>
+        <span id="status-text">Serveur en ligne</span>
+        <span class="pill-sep"></span>
+        <span class="pill-mono">ESX · OX</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Le roleplay</span></span>
+        <span class="line"><span class="line-inner">à la <em>Cypher</em>.</span></span>
+      </h1>
+      <p class="subtitle">Un serveur FiveM RP construit sur mesure — ESX Legacy, suite OX,
+      véhicules exclusifs, mappings inédits et scripts faits main.</p>
+      <div class="hero-buttons">
+        <a href="#join" class="btn btn-primary">
+          Rejoindre le serveur
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#features" class="btn btn-ghost">Découvrir</a>
+      </div>
     </div>
-    <div class="status-pill" id="server-status">
-      <span class="dot"></span> <span id="status-text">Serveur en ligne</span>
+    <div class="hero-right" aria-hidden="true">
+      <div class="terminal-card" id="terminal">
+        <div class="term-head">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">cypherdev — console</span>
+        </div>
+        <div class="term-body" id="term-body"></div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Roleplay sérieux</span><i></i><span>Économie équilibrée</span><i></i><span>Scripts exclusifs</span><i></i><span>Mappings custom</span><i></i><span>Véhicules inédits</span><i></i><span>Communauté active</span><i></i>
+      <span>Roleplay sérieux</span><i></i><span>Économie équilibrée</span><i></i><span>Scripts exclusifs</span><i></i><span>Mappings custom</span><i></i><span>Véhicules inédits</span><i></i><span>Communauté active</span><i></i>
     </div>
   </div>
 </header>
 
 <section class="section" id="features">
-  <h2>Ce qui t'attend</h2>
+  <div class="section-head reveal">
+    <span class="section-index">01</span>
+    <h2>Ce qui t'attend<br>en jeu</h2>
+    <p class="section-sub">Tout est pensé pour l'immersion — rien n'est laissé au hasard.</p>
+  </div>
   <div class="grid">
-    <div class="card">
-      <div class="card-icon">🚗</div>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-4l2-5c.5-1 1.5-2 3-2h8c1.5 0 2.5 1 3 2l2 5v4h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>
+      </div>
       <h3>Véhicules custom</h3>
-      <p>Packs de véhicules exclusifs avec handling travaillé, liveries et tuning complet.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🏢</div>
+      <p>Packs exclusifs avec handling travaillé, liveries soignées et tuning complet.</p>
+      <span class="card-num">/01</span>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01M15 10h.01M12 7h.01"/></svg>
+      </div>
       <h3>Mappings exclusifs</h3>
-      <p>Intérieurs MLO et zones mappées sur mesure pour un RP immersif.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">💼</div>
+      <p>Intérieurs MLO et zones créées sur mesure pour un RP vraiment immersif.</p>
+      <span class="card-num">/02</span>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M3 12h18"/></svg>
+      </div>
       <h3>Jobs complets</h3>
-      <p>Police, EMS, mécano, taxi et plus — économie ESX équilibrée, entreprises joueur.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🎒</div>
+      <p>Police, EMS, mécano, taxi — économie ESX équilibrée et entreprises gérées par les joueurs.</p>
+      <span class="card-num">/03</span>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+      </div>
       <h3>Inventaire OX</h3>
       <p>ox_inventory, ox_target, ox_lib — l'expérience moderne et fluide de la suite OX.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔫</div>
-      <h3>Armes & props</h3>
-      <p>Armes additionnelles et props custom intégrés proprement au serveur.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">📻</div>
+      <span class="card-num">/04</span>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h3>Contenu armurerie</h3>
+      <p>Armes additionnelles et props custom intégrés proprement, sans casser l'équilibre.</p>
+      <span class="card-num">/05</span>
+    </article>
+    <article class="card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><circle cx="12" cy="17" r="4"/><path d="M8 21h8M12 3c2 0 3 1.5 3 3s-1 3-3 3-3-1.5-3-3 1-3 3-3z"/></svg>
+      </div>
       <h3>Radio & vocal</h3>
-      <p>pma-voice + radio avec fréquences réservées pour les services de police.</p>
+      <p>pma-voice et radio intégrée, avec fréquences réservées aux forces de l'ordre.</p>
+      <span class="card-num">/06</span>
+    </article>
+  </div>
+</section>
+
+<section class="section section-stats" id="stats">
+  <div class="section-head reveal">
+    <span class="section-index">02</span>
+    <h2>Le serveur<br>en chiffres</h2>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat">
+      <div class="stat-line"><span class="stat-value" data-count="120">0</span><span class="stat-plus">+</span></div>
+      <span class="stat-label">Véhicules custom</span>
+    </div>
+    <div class="stat">
+      <div class="stat-line"><span class="stat-value" data-count="40">0</span><span class="stat-plus">+</span></div>
+      <span class="stat-label">Mappings & intérieurs</span>
+    </div>
+    <div class="stat">
+      <div class="stat-line"><span class="stat-value" data-count="15">0</span><span class="stat-plus">+</span></div>
+      <span class="stat-label">Jobs jouables</span>
+    </div>
+    <div class="stat">
+      <div class="stat-line"><span class="stat-value" data-count="24">0</span><span class="stat-plus">/7</span></div>
+      <span class="stat-label">Disponibilité</span>
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="join">
-  <h2>Rejoindre l'aventure</h2>
+<section class="section section-stack" id="stack">
+  <div class="section-head reveal">
+    <span class="section-index">03</span>
+    <h2>Une stack<br>solide</h2>
+    <p class="section-sub">Pas de scripts bricolés — une base éprouvée, maintenue et optimisée.</p>
+  </div>
+  <div class="stack-list">
+    <div class="stack-row reveal">
+      <span class="stack-cat">Framework</span>
+      <span class="stack-name">ESX Legacy</span>
+      <span class="stack-desc">Core roleplay complet — jobs, économie, sociétés, inventaire joueur.</span>
+      <span class="stack-tag">1.16.4</span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="stack-cat">Inventaire</span>
+      <span class="stack-name">ox_inventory</span>
+      <span class="stack-desc">Inventaire moderne avec slots, métadonnées et items custom intégrés.</span>
+      <span class="stack-tag">2.48</span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="stack-cat">Interface</span>
+      <span class="stack-name">ox_lib · ox_target</span>
+      <span class="stack-desc">Menus contextuels, notifications et interactions 3D fluides.</span>
+      <span class="stack-tag">3.43</span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="stack-cat">Vocal</span>
+      <span class="stack-name">pma-voice · radio</span>
+      <span class="stack-desc">Voix de proximité et radio RP avec fréquences réservées aux services.</span>
+      <span class="stack-tag">6.6</span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="stack-cat">Base de données</span>
+      <span class="stack-name">oxmysql · MariaDB</span>
+      <span class="stack-desc">Persistance rapide et fiable, requêtes préparées, zéro perte de données.</span>
+      <span class="stack-tag">async</span>
+    </div>
+    <div class="stack-row reveal">
+      <span class="stack-cat">Custom</span>
+      <span class="stack-name">Scripts maison</span>
+      <span class="stack-desc">Véhicules, mappings, météo dynamique et systèmes développés en interne.</span>
+      <span class="stack-tag">CypherDev</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section-join" id="join">
+  <div class="section-head reveal">
+    <span class="section-index">04</span>
+    <h2>Rejoindre<br>l'aventure</h2>
+    <p class="section-sub">Trois étapes, deux minutes, et tu es en ville.</p>
+  </div>
   <div class="join-box">
-    <div class="join-step">
-      <span class="step-num">1</span>
-      <div>
+    <div class="join-step reveal">
+      <span class="step-num">01</span>
+      <div class="step-body">
         <h3>Lance FiveM</h3>
         <p>Télécharge FiveM sur <a href="https://fivem.net" target="_blank" rel="noopener">fivem.net</a> si ce n'est pas déjà fait.</p>
       </div>
     </div>
-    <div class="join-step">
-      <span class="step-num">2</span>
-      <div>
+    <div class="join-step reveal">
+      <span class="step-num">02</span>
+      <div class="step-body">
         <h3>Connecte-toi directement</h3>
-        <p>Appuie sur <kbd>F8</kbd> et colle :</p>
+        <p>Appuie sur <kbd>F8</kbd> en jeu et colle la commande :</p>
         <div class="connect-line">
           <code id="connect-cmd">connect play.cypherdev.com</code>
-          <button class="btn-copy" onclick="copyConnect()">Copier</button>
+          <button class="btn-copy" id="btn-copy" type="button">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+            <span>Copier</span>
+          </button>
         </div>
       </div>
     </div>
-    <div class="join-step">
-      <span class="step-num">3</span>
-      <div>
+    <div class="join-step reveal">
+      <span class="step-num">03</span>
+      <div class="step-body">
         <h3>Rejoins le Discord</h3>
-        <p>Whitelist, support et communauté :</p>
-        <a href="#" class="btn btn-discord" id="discord-link">Discord — bientôt disponible</a>
+        <p>Whitelist, support et communauté — tout passe par là.</p>
+        <a href="#" class="btn btn-discord" id="discord-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0015.4 3c-.2.4-.5.9-.6 1.3a18.3 18.3 0 00-5.5 0C9.1 3.9 8.8 3.4 8.6 3a19.7 19.7 0 00-4.9 1.5C.6 9.1-.3 13.6.1 18.1c2 1.5 4 2.4 5.9 3 .5-.6.9-1.3 1.2-2-.7-.2-1.3-.5-1.9-.9l.5-.3c3.6 1.7 7.6 1.7 11.2 0l.5.3c-.6.4-1.2.7-1.9.9.4.7.8 1.4 1.2 2 1.9-.6 3.9-1.5 5.9-3 .5-5.2-.9-9.7-3.4-13.7zM8.7 15.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2zm6.6 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2z"/></svg>
+          Discord — bientôt disponible
+        </a>
       </div>
     </div>
   </div>
 </section>
 
 <footer class="footer">
-  <p>© <span id="year"></span> CypherDev — Serveur FiveM Roleplay. GTA V et FiveM sont les propriétés de leurs détenteurs respectifs.</p>
-  <p class="footer-links"><a href="https://panel.cypherdev.com">Panel admin</a> · <a href="https://github.com/CypherDev121" target="_blank" rel="noopener">GitHub</a></p>
+  <div class="footer-inner">
+    <span class="logo small">CYPHER<em>DEV</em></span>
+    <p>© <span id="year"></span> CypherDev — Serveur FiveM Roleplay.<br>GTA V et FiveM sont les propriétés de leurs détenteurs respectifs.</p>
+    <p class="footer-links">
+      <a href="https://panel.cypherdev.com">Panel admin</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/CypherDev121" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
 </footer>
 
 <script src="app.js"></script>

@@ -347,7 +347,7 @@ a { color: var(--accent); text-decoration: none; }
 /* ---------- PROJECTS ---------- */
 .section-projects { border-top: 1px solid var(--line); }
 .projects {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
 }
 .project {
   position: relative;
@@ -504,6 +504,7 @@ a { color: var(--accent); text-decoration: none; }
   gap: 24px; flex-wrap: wrap;
   color: var(--text-2); font-size: 0.84rem;
 }
+.footer .legal { color: var(--text-2); opacity: 0.75; font-size: 0.78rem; }
 .footer-links { display: flex; gap: 10px; align-items: center; }
 .footer-links a { color: var(--text-2); transition: color 0.2s; }
 .footer-links a:hover { color: var(--accent); }
@@ -513,7 +514,7 @@ a { color: var(--accent); text-decoration: none; }
 @media (max-width: 960px) {
   .hero { padding: 110px 22px 48px; min-height: 0; }
   .hero-inner { grid-template-columns: 1fr; gap: 44px; }
-  .grid, .projects { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: repeat(2, 1fr); }
   .section { padding: 84px 22px; }
 }
 @media (max-width: 760px) {

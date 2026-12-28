@@ -399,6 +399,23 @@ a { color: var(--accent); text-decoration: none; }
 }
 .project .card-tags { margin-top: auto; padding-top: 18px; }
 
+.project-status.live { color: var(--accent); }
+.project-status.live .dot { background: var(--accent); box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
+.project-links {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px;
+}
+.project-links a {
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
+  color: var(--accent); border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.project-links a:hover { border-bottom-color: var(--accent); }
+.also-line {
+  margin-top: 26px; color: var(--text-2); font-size: 0.86rem; line-height: 2;
+}
+.also-line a { color: var(--text); transition: color 0.2s; }
+.also-line a:hover { color: var(--accent); }
+
 /* ---------- STACK ---------- */
 .section-stack { border-top: 1px solid var(--line); }
 .stack-list { border-top: 1px solid var(--line); }

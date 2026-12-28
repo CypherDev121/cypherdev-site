@@ -53,14 +53,14 @@ document.querySelectorAll('.card').forEach((card) => {
 // ---------- terminal typing effect ----------
 const termBody = document.getElementById('term-body');
 const termScript = [
-  { type: 'cmd', text: 'git clone cypherdev/mon-script' },
-  { type: 'out', text: 'resolving dependencies... ok', cls: 't-key' },
   { type: 'cmd', text: 'ensure monscript' },
   { type: 'out', text: 'es_extended ......... loaded', cls: 't-key' },
   { type: 'out', text: 'ox_inventory ........ loaded', cls: 't-key' },
   { type: 'out', text: 'monscript ........... started', cls: 't-ok' },
-  { type: 'cmd', text: 'monscript --test' },
-  { type: 'out', text: 'tous les tests passent — pret pour la prod', cls: 't-ok' },
+  { type: 'cmd', text: 'cypherdecrypter --audit monscript' },
+  { type: 'out', text: 'nui + lua audites — 0 faille', cls: 't-ok' },
+  { type: 'cmd', text: 'npx wrangler deploy' },
+  { type: 'out', text: 'deployed -> cypherdev-site.workers.dev', cls: 't-ok' },
 ];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
